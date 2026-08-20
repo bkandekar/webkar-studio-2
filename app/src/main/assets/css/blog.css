@@ -1,0 +1,816 @@
+/* ==========================================================================
+   Webkar Studio - Blog & Article Design System (blog.css)
+   ========================================================================== */
+
+/* 1. Breadcrumbs */
+.blog-breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.blog-breadcrumbs a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+.blog-breadcrumbs a:hover {
+  color: var(--primary);
+}
+
+.blog-breadcrumbs .sep {
+  opacity: 0.5;
+  font-size: 0.75rem;
+}
+
+.blog-breadcrumbs .current {
+  color: var(--text-white);
+  font-weight: 600;
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 2. Blog Header & Hub */
+.blog-hero {
+  padding: 130px 0 50px;
+  position: relative;
+  background: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.12) 0%, rgba(11, 13, 18, 0) 70%);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.blog-hero-title {
+  font-size: 2.8rem;
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 16px;
+  letter-spacing: -0.5px;
+}
+
+@media (max-width: 768px) {
+  .blog-hero-title {
+    font-size: 2rem;
+  }
+}
+
+.blog-hero-desc {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 760px;
+  margin: 0 auto 28px;
+  line-height: 1.6;
+}
+
+/* 3. Category & Filter Controls Bar */
+.blog-filter-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.category-nav-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-full);
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: var(--transition-fast);
+  cursor: pointer;
+}
+
+.cat-pill i {
+  font-size: 0.95rem;
+}
+
+.cat-pill:hover, .cat-pill.active {
+  background: rgba(59, 130, 246, 0.15);
+  border-color: var(--primary);
+  color: #FFF;
+  box-shadow: 0 0 15px var(--primary-glow);
+}
+
+.blog-search-wrapper {
+  max-width: 580px;
+  margin: 0 auto;
+  position: relative;
+  width: 100%;
+}
+
+.blog-search-input {
+  width: 100%;
+  padding: 14px 20px 14px 48px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-full);
+  color: var(--text-white);
+  font-size: 0.95rem;
+  outline: none;
+  transition: var(--transition-fast);
+}
+
+.blog-search-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 20px var(--primary-glow);
+}
+
+.blog-search-icon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+}
+
+/* 4. Subcategory Chips Bar */
+.subcategory-scroll-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 10px 4px 16px;
+  scrollbar-width: thin;
+}
+
+.subcat-chip {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 500;
+  transition: var(--transition-fast);
+}
+
+.subcat-chip:hover, .subcat-chip.active {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: rgba(59, 130, 246, 0.08);
+}
+
+/* 5. Tag Cloud */
+.tags-cloud-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.tag-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: var(--transition-fast);
+  cursor: pointer;
+}
+
+.tag-badge:hover, .tag-badge.active {
+  background: var(--primary);
+  color: #FFF;
+  border-color: var(--primary);
+}
+
+/* 6. Blog Cards Grid */
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 30px;
+}
+
+@media (max-width: 600px) {
+  .blog-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.blog-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+}
+
+.blog-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(59, 130, 246, 0.4);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+.blog-card-thumb-link {
+  display: block;
+  position: relative;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  background: #000;
+}
+
+.blog-card-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.blog-card:hover .blog-card-thumb {
+  transform: scale(1.05);
+}
+
+.blog-card-badge-group {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  z-index: 2;
+}
+
+.blog-card-badge {
+  padding: 4px 10px;
+  background: rgba(11, 13, 18, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-sm);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #FFF;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.blog-card-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.blog-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.blog-card-meta i {
+  color: var(--primary);
+}
+
+.blog-card-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+
+.blog-card-title a {
+  color: var(--text-white);
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+.blog-card-title a:hover {
+  color: var(--primary);
+}
+
+.blog-card-excerpt {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 20px;
+  flex-grow: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.blog-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--border-color);
+  padding-top: 16px;
+  margin-top: auto;
+}
+
+.blog-read-more-link {
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: gap 0.2s ease;
+}
+
+.blog-read-more-link:hover {
+  gap: 10px;
+}
+
+/* 7. Featured Post Card (Hero) */
+.featured-post-hero {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 50px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 900px) {
+  .featured-post-hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+.featured-post-hero .hero-img-wrap {
+  aspect-ratio: 16/10;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.featured-post-hero .hero-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.featured-post-hero .hero-content-wrap {
+  padding: 40px;
+}
+
+@media (max-width: 600px) {
+  .featured-post-hero .hero-content-wrap {
+    padding: 24px;
+  }
+}
+
+/* 8. Single Post Reader Layout */
+.single-post-container {
+  padding: 120px 0 60px;
+}
+
+.post-header-area {
+  max-width: 860px;
+  margin: 0 auto 36px auto;
+  text-align: center;
+}
+
+.post-h1-title {
+  font-size: 2.6rem;
+  font-weight: 900;
+  line-height: 1.25;
+  color: var(--text-white);
+  margin: 16px 0 20px 0;
+  letter-spacing: -0.5px;
+}
+
+@media (max-width: 768px) {
+  .post-h1-title {
+    font-size: 1.85rem;
+  }
+}
+
+.post-author-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  padding: 14px 0;
+}
+
+.post-featured-media {
+  max-width: 980px;
+  margin: 0 auto 40px auto;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.post-featured-media img {
+  width: 100%;
+  max-height: 520px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Post Layout Grid (Body + Sticky Sidebar) */
+.post-layout-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 50px;
+  max-width: 1140px;
+  margin: 0 auto;
+  align-items: flex-start;
+}
+
+@media (max-width: 992px) {
+  .post-layout-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 9. Rich Article Typography */
+.article-content {
+  color: #E2E8F0;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.article-content p {
+  margin-bottom: 24px;
+}
+
+.article-content .lead-text {
+  font-size: 1.2rem;
+  line-height: 1.7;
+  color: var(--text-white);
+  font-weight: 500;
+  margin-bottom: 30px;
+}
+
+.article-content h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text-white);
+  margin: 44px 0 18px 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+  letter-spacing: -0.3px;
+}
+
+.article-content h3 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 32px 0 14px 0;
+}
+
+.article-content ul, .article-content ol {
+  margin: 0 0 24px 24px;
+}
+
+.article-content li {
+  margin-bottom: 10px;
+}
+
+.blog-callout {
+  background: rgba(59, 130, 246, 0.08);
+  border-left: 4px solid var(--primary);
+  padding: 20px 24px;
+  border-radius: var(--radius-md);
+  margin: 30px 0;
+}
+
+.blog-callout h4 {
+  color: var(--primary);
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.pro-tip-box {
+  background: linear-gradient(135deg, rgba(234, 179, 8, 0.12) 0%, rgba(249, 115, 22, 0.08) 100%);
+  border: 1px solid rgba(234, 179, 8, 0.3);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin: 30px 0;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.pro-tip-box .tip-icon {
+  font-size: 1.5rem;
+  color: #EAB308;
+  flex-shrink: 0;
+}
+
+.blog-checklist {
+  list-style: none;
+  margin: 0 0 24px 0 !important;
+  padding: 0;
+}
+
+.blog-checklist li {
+  position: relative;
+  padding-left: 30px;
+  margin-bottom: 12px;
+}
+
+.blog-checklist li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #10B981;
+  font-weight: 900;
+  font-size: 1.1rem;
+}
+
+.blog-numbered-list {
+  padding-left: 20px;
+}
+
+.blog-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+  font-size: 0.92rem;
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+.blog-table th, .blog-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+}
+
+.blog-table th {
+  background: rgba(255, 255, 255, 0.04);
+  font-weight: 700;
+  color: var(--text-white);
+}
+
+.blog-table tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* 10. Table of Contents (TOC) & Sidebar */
+.post-sidebar-sticky {
+  position: sticky;
+  top: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.toc-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+}
+
+.toc-heading {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-white);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toc-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  transition: var(--transition-fast);
+  display: block;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+}
+
+.toc-link:hover, .toc-link.active {
+  color: var(--primary);
+  background: rgba(59, 130, 246, 0.08);
+  font-weight: 600;
+}
+
+/* 11. Social Sharing Bar */
+.social-share-bar {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  margin: 36px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.share-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  color: var(--text-white);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: var(--transition-fast);
+  cursor: pointer;
+}
+
+.share-btn.whatsapp:hover { background: #25D366; color: #FFF; border-color: #25D366; }
+.share-btn.facebook:hover { background: #1877F2; color: #FFF; border-color: #1877F2; }
+.share-btn.linkedin:hover { background: #0A66C2; color: #FFF; border-color: #0A66C2; }
+.share-btn.twitter:hover { background: #000000; color: #FFF; border-color: #555; }
+.share-btn.copy:hover { background: var(--primary); color: #FFF; border-color: var(--primary); }
+
+/* 12. Author Bio Box */
+.author-bio-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin: 40px 0;
+}
+
+.author-bio-avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: #FFF;
+  flex-shrink: 0;
+}
+
+/* 13. Prev / Next Navigation Cards */
+.prev-next-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin: 40px 0;
+}
+
+@media (max-width: 600px) {
+  .prev-next-nav {
+    grid-template-columns: 1fr;
+  }
+}
+
+.nav-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  text-decoration: none;
+  transition: var(--transition-fast);
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-3px);
+}
+
+.nav-card .nav-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.nav-card .nav-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-white);
+  line-height: 1.4;
+}
+
+/* 14. In-Article & Bottom CTA Box */
+.blog-cta-box {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(139, 92, 246, 0.15) 100%);
+  border: 2px solid var(--primary);
+  border-radius: var(--radius-lg);
+  padding: 36px 30px;
+  text-align: center;
+  margin: 50px 0;
+  box-shadow: 0 15px 40px var(--primary-glow);
+}
+
+.blog-cta-box h3 {
+  font-size: 1.8rem;
+  font-weight: 900;
+  margin-bottom: 10px;
+  color: #FFF;
+}
+
+.blog-cta-box p {
+  color: var(--text-muted);
+  font-size: 1rem;
+  max-width: 600px;
+  margin: 0 auto 24px auto;
+}
+
+/* 15. Category Showcase Grid */
+.category-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  margin: 36px 0;
+}
+
+.subcat-showcase-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  text-decoration: none;
+  transition: var(--transition-fast);
+  display: flex;
+  flex-direction: column;
+}
+
+.subcat-showcase-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--primary);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.subcat-showcase-card .icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  margin-bottom: 16px;
+}
